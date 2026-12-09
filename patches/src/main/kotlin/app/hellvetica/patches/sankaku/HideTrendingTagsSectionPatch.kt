@@ -99,7 +99,7 @@ val hideTrendingTagsSectionPatch = rawResourcePatch(
             0x40, 0x0F, 0x0F,           // CreateFunctionEnvironment r15, r15 / frame setup
             0x89.toByte(), 0x04, 0x01,   // (internal setup)
             0x45, 0x0A, 0x04, 0x00,      // GetByIdShort-like load of props ('cardWidth')
-            0xCB,                        // (next instruction byte)
+            0xCB.toByte(),               // (next instruction byte)
         )
 
         val rc107TrendingTagsReplacementPattern = byteArrayOf(
@@ -108,7 +108,7 @@ val hideTrendingTagsSectionPatch = rawResourcePatch(
             0x0F, 0x0F,                   // dead code (original bytes 4-5, size parity)
             0x89.toByte(), 0x04, 0x01,    // dead code (original bytes 6-8)
             0x45, 0x0A, 0x04, 0x00,       // dead code (original bytes 9-12)
-            0xCB,                         // dead code (original byte 13)
+            0xCB.toByte(),                // dead code (original byte 13)
         )
 
         val patchTargets = listOf(
